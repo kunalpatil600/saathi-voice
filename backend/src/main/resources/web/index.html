@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saathi</title>
+<style>
+  :root {
+    --bg: #ffffff; --surface: #f6f7f9; --ink: #1f2328; --muted: #5f6672; --line: #e3e5e8;
+    --accent: #d9661a; --accent-soft: #fdf1e8; --ok: #1a7f37; --ok-soft: #e6f4ea; --warn: #b4472a; --warn-soft: #fbeee9;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181c; --surface: #1f2228; --ink: #e8eaed; --muted: #a3a9b3; --line: #30343b;
+      --accent: #f08a3e; --accent-soft: #2c2118; --ok: #5cc27a; --ok-soft: #17291d; --warn: #f08a6b; --warn-soft: #2e1c17;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+  h1 span { color: var(--accent); }
+  .sub { margin: 6px 0 0; color: var(--muted); }
+  .lead { margin: 24px 0 0; font-size: 21px; font-weight: 600; line-height: 1.4; }
+  .lead small { display: block; margin-top: 6px; font-size: 16px; font-weight: 400; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+  .chip { padding: 5px 12px; border-radius: 999px; font-size: 14px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.ok { border-color: transparent; background: var(--ok-soft); color: var(--ok); }
+  .chip.off { border-color: transparent; background: var(--warn-soft); color: var(--warn); }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-bottom: 20px; }
+  .card h2 { margin: 0 0 4px; font-size: 20px; }
+  .hint { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  .warn { border-color: var(--warn); background: var(--warn-soft); }
+  .warn[hidden] { display: none; }
+  .warn h2 { color: var(--warn); }
+  .warn p, .warn li { font-size: 15.5px; }
+  .warn ul, .warn ol { margin: 6px 0; padding-left: 22px; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
+  input[type=text] { flex: 1 1 260px; min-height: 50px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  button { min-height: 50px; padding: 0 22px; border: 0; border-radius: 10px; font: 600 16px system-ui, sans-serif; cursor: pointer;
+    background: var(--accent); color: #fff; }
+  button:hover { filter: brightness(.95); }
+  button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .examples button { min-height: 36px; padding: 0 12px; font: 14px system-ui, sans-serif; background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+  .answer { margin-top: 18px; border-radius: 12px; padding: 16px 18px; background: var(--surface); }
+  .answer[hidden] { display: none; }
+  .answer .heard { color: var(--muted); font-size: 14px; }
+  .answer .say { font-size: 20px; font-weight: 600; margin: 4px 0 8px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+  .note { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  pre { margin: 10px 0 0; padding: 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .step { background: var(--surface); border-radius: 10px; padding: 14px; }
+  .step b { display: block; font-size: 16px; }
+  .step b em { font-style: normal; color: var(--accent); margin-right: 4px; }
+  .step span { color: var(--muted); font-size: 14.5px; }
+  ol { margin: 8px 0 0; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code { font-size: 14px; background: var(--surface); padding: 1px 6px; border-radius: 5px; }
+  .warn code { background: var(--bg); }
+  footer { color: var(--muted); font-size: 14px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Saathi<span>.</span></h1>
+    <p class="sub">Maya, the voice assistant that runs your whole phone</p>
+  </header>
+
+  <p class="lead">Say it, and the phone does it.
+    <small>Users speak in Hindi, Hinglish, Marathi, Tamil, English or another Indian language. Maya opens apps, taps, types, scrolls, plays videos and sends messages for them, step by step, on their Android phone.</small>
+  </p>
+
+  <div class="chips" id="status" aria-live="polite">
+    <span class="chip">Server: running</span>
+  </div>
+
+  <section class="card warn" id="keys-warning" role="alert" hidden>
+    <h2>API keys not set: some features are off</h2>
+    <p>The server and this page work without keys. These features need a key: <b id="missing-features"></b>.</p>
+    <ul id="missing-keys"></ul>
+    <p><b>To turn them on:</b></p>
+    <ol>
+      <li>Copy the example file: <code>cp .env.example .env</code></li>
+      <li>Add your keys to <code>.env</code>: <code>SARVAM_API_KEY=…</code> (from dashboard.sarvam.ai) and <code>ANTHROPIC_API_KEY=…</code> (from console.anthropic.com)</li>
+      <li>Restart with <code>docker compose up --build</code>, then reload this page.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="try-title">
+    <h2 id="try-title">Try Maya</h2>
+    <p class="hint">Type what a user would say. You will see Maya's answer and the action the phone would take. This uses Maya's free layers (instant commands and rules), so it works without any keys. Maya's built-in answers are in Hindi, the default language for users.</p>
+    <form id="try">
+      <label for="text" hidden>Request</label>
+      <input type="text" id="text" maxlength="300" placeholder="For example: Play Hanuman Chalisa on YouTube" autocomplete="off" required>
+      <button type="submit">Ask Maya</button>
+    </form>
+    <div class="examples" aria-label="Examples">
+      <button type="button">Play Hanuman Chalisa on YouTube</button>
+      <button type="button">Open WhatsApp</button>
+      <button type="button">Call Mummy</button>
+      <button type="button">Scroll down</button>
+      <button type="button">Read the first internship on spacex.com</button>
+    </div>
+    <div class="answer" id="answer" hidden aria-live="polite">
+      <div class="heard" id="heard"></div>
+      <div class="say" id="say"></div>
+      <div class="meta" id="meta"></div>
+      <div class="note" id="note"></div>
+      <pre id="action" hidden></pre>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="how-title">
+    <h2 id="how-title">How it works</h2>
+    <div class="steps">
+      <div class="step"><b><em>1</em>"Hey Maya"</b><span>The wake word runs on the phone, from any app. There is also a floating Maya button.</span></div>
+      <div class="step"><b><em>2</em>Understood</b><span>Speech-to-text (Sarvam) detects the language. Instant commands and rules answer at once.</span></div>
+      <div class="step"><b><em>3</em>Done on screen</b><span>New tasks go to Maya's AI agent, which taps and types one step at a time, visibly.</span></div>
+      <div class="step"><b><em>4</em>Always safe</b><span>Send, call, delete and pay wait for the user's "yes". PINs and OTPs are never typed. Stop is always on screen.</span></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="phone-title">
+    <h2 id="phone-title">Use it on a phone</h2>
+    <p class="hint">Saathi is an Android app that talks to this server.</p>
+    <ol>
+      <li>Build the app with <code>./gradlew :android:assembleDebug</code> and install it on an Android 11+ phone.</li>
+      <li>Point it at this server (<code>saathi.apiBaseUrl</code> in <code>local.properties</code>) and create a login: <code>docker compose exec backend bin/backend create-user --email you@example.com</code></li>
+      <li>For voice and the AI agent, set <code>SARVAM_API_KEY</code> and <code>ANTHROPIC_API_KEY</code> (see <code>.env.example</code>).</li>
+    </ol>
+  </section>
+
+  <footer>Provider keys stay on this server and never go into the app.</footer>
+</main>
+<script>
+  fetch('api/status').then(r => r.json()).then(s => {
+    const chip = (ok, on, off) => `<span class="chip ${ok ? 'ok' : 'off'}">${ok ? on : off}</span>`;
+    document.getElementById('status').innerHTML =
+      '<span class="chip ok">Server: running</span>' +
+      chip(s.speechToText, 'Listening (Sarvam): ready', 'Listening: key not set') +
+      chip(s.voice, "Maya's voice (Sarvam): ready", "Maya's voice: key not set") +
+      chip(s.screenAgent, 'AI agent (Claude): ready', 'AI agent: key not set');
+    const missing = [];
+    if (!s.speechToText || !s.voice) missing.push(['SARVAM_API_KEY', 'voice', 'Voice (Sarvam: listening to the user and Maya speaking)']);
+    if (!s.screenAgent) missing.push(['ANTHROPIC_API_KEY', 'the AI agent', "Maya's AI agent (Claude: new tasks on the phone)"]);
+    if (missing.length) {
+      document.getElementById('missing-features').textContent = missing.map(m => m[1]).join(' and ');
+      const ul = document.getElementById('missing-keys');
+      missing.forEach(([key, , what]) => {
+        const li = document.createElement('li');
+        li.innerHTML = '<code></code> not set: ';
+        li.firstChild.textContent = key;
+        li.appendChild(document.createTextNode(what + ' is off.'));
+        ul.appendChild(li);
+      });
+      document.getElementById('keys-warning').hidden = false;
+    }
+  }).catch(() => {});
+
+  const form = document.getElementById('try');
+  const input = document.getElementById('text');
+  const layers = { instant: 'Instant command · free', recipe: 'Recipe · no AI', rules: 'Rules · no AI', agent: 'AI agent' };
+
+  async function ask(text) {
+    if (!text.trim()) return;
+    const box = document.getElementById('answer');
+    try {
+      const r = await fetch('api/try', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Request failed');
+      document.getElementById('heard').textContent = 'You said: ' + data.heard;
+      document.getElementById('say').textContent = data.reply;
+      const meta = document.getElementById('meta');
+      meta.innerHTML = '';
+      [layers[data.layer] || data.layer, 'intent: ' + data.intent].forEach(t => {
+        const s = document.createElement('span'); s.className = 'tag'; s.textContent = t; meta.appendChild(s);
+      });
+      document.getElementById('note').textContent = data.note || '';
+      const pre = document.getElementById('action');
+      pre.hidden = !data.action;
+      pre.textContent = data.action ? 'Phone action: ' + JSON.stringify(data.action, null, 2) : '';
+      box.hidden = false;
+    } catch (e) {
+      document.getElementById('heard').textContent = '';
+      document.getElementById('say').textContent = 'Sorry, no answer right now.';
+      document.getElementById('meta').innerHTML = '';
+      document.getElementById('note').textContent = e.message;
+      document.getElementById('action').hidden = true;
+      box.hidden = false;
+    }
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+  document.querySelectorAll('.examples button').forEach(b => b.addEventListener('click', () => { input.value = b.textContent; ask(b.textContent); }));
+</script>
+</body>
+</html>

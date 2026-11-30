@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Saathi</string>
+    <string name="accessibility_service_summary">माया आपके कहने पर ऐप में बटन दबाती और लिखती है · Maya taps and types in apps when you ask</string>
+    <string name="accessibility_service_description">माया स्क्रीन पढ़ती है ताकि आपके कहने पर ऐप चला सके: जैसे व्हाट्सऐप पर संदेश भेजना या यूट्यूब पर गाना चलाना। भेजने, कॉल करने या हटाने से पहले वह हमेशा पूछती है। पासवर्ड, PIN या OTP वह कभी नहीं लिखती, और बैंक या UPI ऐप के अंदर कुछ नहीं करती।
+
+Maya reads the screen so she can operate apps when you ask, like sending a WhatsApp message or playing a song on YouTube. She always asks before sending, calling or deleting. She never types a password, PIN or OTP, and does nothing inside bank or UPI apps.</string>
+</resources>

@@ -1,0 +1,30 @@
+# Gradle / build
+.gradle/
+build/
+.kotlin/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Android
+*.apk
+*.aab
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets: never commit provider keys or keystores
+.env
+*.keystore
+*.jks
+keystore.properties
+
+# On-device wake-word engine and model: downloaded by tools/fetch-wake-word.sh
+android/libs/*.aar
+android/src/main/assets/kws/*.onnx
+android/src/main/assets/kws/tokens.txt
+android/src/main/assets/kws/.model
