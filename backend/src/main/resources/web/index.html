@@ -129,13 +129,20 @@
   </section>
 
   <section class="card" aria-labelledby="phone-title">
-    <h2 id="phone-title">Use it on a phone</h2>
-    <p class="hint">Saathi is an Android app that talks to this server.</p>
+    <h2 id="phone-title">Test it on an Android phone</h2>
+    <p class="hint">This page shows Maya's thinking; the real product is the Android app, which talks to this server. You need an Android 11+ phone, a USB cable, JDK 17+ with the Android SDK and <code>adb</code>, and both API keys set.</p>
     <ol>
-      <li>Build the app with <code>./gradlew :android:assembleDebug</code> and install it on an Android 11+ phone.</li>
-      <li>Point it at this server (<code>saathi.apiBaseUrl</code> in <code>local.properties</code>) and create a login: <code>docker compose exec backend bin/backend create-user --email you@example.com</code></li>
-      <li>For voice and the AI agent, set <code>SARVAM_API_KEY</code> and <code>ANTHROPIC_API_KEY</code> (see <code>.env.example</code>).</li>
+      <li><b>Turn on USB debugging:</b> Settings → About phone → tap "Build number" 7 times → Developer options → "USB debugging". Connect by USB and allow the prompt. <code>adb devices</code> should list the phone.</li>
+      <li><b>Point the app at this server:</b> in <code>local.properties</code> (repository root) add <code>saathi.apiBaseUrl=http://127.0.0.1:8080</code> and <code>sdk.dir=/path/to/Android/sdk</code>.</li>
+      <li><b>Download the wake-word files</b> (once): <code>tools/fetch-wake-word.sh</code></li>
+      <li><b>Build and install:</b> <code>./gradlew :android:installDebug</code></li>
+      <li><b>Connect the phone to the server over USB:</b> <code>adb reverse tcp:8080 tcp:8080</code> (again after every reconnect).</li>
+      <li><b>Create a login</b> (password at least 8 characters): <code>docker compose exec backend bin/backend create-user --email you@example.com</code></li>
+      <li><b>Open Saathi</b>, log in, and allow the microphone, contacts and notification permissions.</li>
+      <li><b>Turn on screen access:</b> Settings → Accessibility → Saathi. If it is greyed out (Android 13+): App info → Saathi → ⋮ → "Allow restricted settings" first.</li>
+      <li><b>Say "Hey Maya"</b> (or tap the talk button) and try: "Open WhatsApp", "Play Hanuman Chalisa on YouTube", then "Make it full screen".</li>
     </ol>
+    <p class="hint" style="margin:12px 0 0">Same Wi-Fi instead of USB: use <code>saathi.apiBaseUrl=http://&lt;computer-LAN-IP&gt;:8080</code> and skip step 5. More help in the README.</p>
   </section>
 
   <footer>Provider keys stay on this server and never go into the app.</footer>

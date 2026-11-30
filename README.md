@@ -11,8 +11,8 @@
 Requirements: Docker with Docker Compose. **No keys and no `.env` file are needed.**
 
 ```bash
-git clone https://github.com/kunalpatil600/saathi.git
-cd saathi
+git clone https://github.com/kunalpatil600/saathi-voice-.git
+cd saathi-voice-
 docker compose up --build
 ```
 
@@ -43,6 +43,69 @@ docker compose up --build # restart; the warning box disappears and the chips tu
 Without these keys the server still starts and the page still works; the affected features say "key not set".
 
 ---
+
+## Test it on an Android phone
+
+The web page shows Maya's thinking; the real product is the Android app. To try the full voice experience you need the two API keys above.
+
+### What you need
+
+- An Android phone with **Android 11 or newer**, and a USB cable
+- A computer with **JDK 17+**, the **Android SDK** (Android Studio installs it) and `adb`
+- The backend running (`docker compose up --build`) with `SARVAM_API_KEY` and `ANTHROPIC_API_KEY` in `.env`
+
+### Steps
+
+1. **Turn on USB debugging on the phone:** Settings → About phone → tap "Build number" 7 times → back to Settings → Developer options → turn on "USB debugging". Connect the phone by USB and allow the prompt on the phone.
+2. **Check that the computer sees the phone:**
+   ```bash
+   adb devices        # your phone should be listed as "device"
+   ```
+3. **Point the app at your server.** Create `local.properties` in the repository root:
+   ```properties
+   sdk.dir=/path/to/Android/sdk
+   saathi.apiBaseUrl=http://127.0.0.1:8080
+   ```
+4. **Download the "Hey Maya" wake-word files** (once; they are not kept in git):
+   ```bash
+   tools/fetch-wake-word.sh
+   ```
+5. **Build and install the app:**
+   ```bash
+   ./gradlew :android:installDebug
+   ```
+6. **Let the phone reach the server over USB:**
+   ```bash
+   adb reverse tcp:8080 tcp:8080
+   ```
+   Run this again every time you reconnect the phone.
+7. **Create a login** (the password, at least 8 characters, is asked twice):
+   ```bash
+   docker compose exec backend bin/backend create-user --email you@example.com --name "Your Name"
+   ```
+8. **Open Saathi on the phone** and log in with that email and password. Allow the microphone, contacts and notification permissions.
+9. **Turn on screen access:** Settings → Accessibility → Saathi → On. On Android 13+, if the switch is greyed out, first open App info → Saathi → ⋮ (top right) → "Allow restricted settings", then try again.
+10. **Talk to Maya:** say **"Hey Maya"** (or tap the talk button or the floating Maya button), then speak.
+
+### Things to try
+
+| Say | What happens |
+|---|---|
+| "Open WhatsApp" / "WhatsApp kholo" | Opens WhatsApp |
+| "Play Hanuman Chalisa on YouTube" | Searches YouTube and plays the first real video |
+| "Make it full screen" / "isko full screen karo" | Acts on the video that is already open |
+| "Send Rahul a WhatsApp message that I'm on my way" | Types the message and asks "yes / no" before sending |
+| "Awaaz badhao" · "Neeche scroll karo" · "Ruko" | Instant commands: volume, scroll, stop |
+| "Open spacex.com careers and read me the first internship" | Opens the site, finds the page and reads it aloud in short |
+
+Maya answers in the language you speak: Hindi, English, Marathi and more.
+
+### If something does not work
+
+- **App says it cannot reach the server:** run `adb reverse tcp:8080 tcp:8080` again and check that http://localhost:8080 opens on the computer.
+- **No voice or "key not set":** add the keys to `.env` and restart `docker compose up --build`.
+- **Maya does not tap anything:** screen access is off; repeat step 9.
+- **Phone and computer on the same Wi-Fi instead of USB:** use `saathi.apiBaseUrl=http://<computer-LAN-IP>:8080` in step 3 and skip step 6.
 
 ## What Maya does
 
@@ -116,14 +179,8 @@ tools/fetch-wake-word.sh   # once: downloads the on-device "Hey Maya" engine and
    ```
 4. Start it: `./gradlew :backend:run`, then open http://localhost:8080.
 
-### Run the app on a phone
+### App backend address
 
-1. Set the backend address in `local.properties`, then build and install:
-   - Emulator: the default `http://10.0.2.2:8080`.
-   - Phone on USB: `saathi.apiBaseUrl=http://127.0.0.1:8080`, then `adb reverse tcp:8080 tcp:8080`.
-   - Phone on the same Wi-Fi: `saathi.apiBaseUrl=http://<computer-LAN-IP>:8080`.
-2. Create a login: `docker compose exec backend bin/backend create-user --email you@example.com` (or step 3 above), and log in on the phone.
-3. Turn on screen access: Settings → Accessibility → Saathi. On a sideloaded APK (Android 13+), first App info → ⋮ → "Allow restricted settings".
-4. Say "Hey Maya" (or tap the talk button or the floating Maya button) and speak.
+Set `saathi.apiBaseUrl` in `local.properties`: an emulator uses the default `http://10.0.2.2:8080`; a phone on USB uses `http://127.0.0.1:8080` with `adb reverse tcp:8080 tcp:8080`; a phone on the same Wi-Fi uses `http://<computer-LAN-IP>:8080`. Full steps: [Test it on an Android phone](#test-it-on-an-android-phone).
 
 Debug builds allow `http://`; release builds are HTTPS-only.
