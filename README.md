@@ -4,6 +4,16 @@
 
 > Built for **India Runs on Voice** (Scaler × Wispr) · #BuildForBharat · Theme: Everyday access
 
+<p>
+  <a href="https://youtu.be/oVIq9MlzmaQ"><img src="https://img.shields.io/badge/Watch-Demo%20video-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Watch the demo video on YouTube"></a>
+  <a href="docs/Saathi-Pitch-Deck.pdf"><img src="https://img.shields.io/badge/Read-Pitch%20deck%20(PDF)-F2731D?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="Read the pitch deck (PDF)"></a>
+</p>
+
+[![Saathi demo video](https://img.youtube.com/vi/oVIq9MlzmaQ/hqdefault.jpg)](https://youtu.be/oVIq9MlzmaQ)
+
+- **Demo video:** https://youtu.be/oVIq9MlzmaQ
+- **Pitch deck:** [docs/Saathi-Pitch-Deck.pdf](docs/Saathi-Pitch-Deck.pdf)
+
 ---
 
 ## Quick start (for judges)
@@ -148,6 +158,7 @@ On the server: no recordings or chat history are stored (the database holds only
 | `docker-compose.yml`, `backend/Dockerfile` | One-command start: PostgreSQL + backend on port 8080 |
 | `.env.example` | All settings with placeholder values (copy to `.env`) |
 | `tools/` | Scripts (`fetch-wake-word.sh`) |
+| `docs/` | Pitch deck (`Saathi-Pitch-Deck.pdf`) |
 
 ## Troubleshooting
 
